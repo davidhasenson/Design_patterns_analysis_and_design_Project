@@ -15,6 +15,15 @@ public abstract class BankAccount {
     }
 
     public double withdraw(double amount) {
+        if (amount > accountBalance) {
+            System.out.println("Insufficient funds");
+            return 0;
+        }
+        accountBalance -= amount;
+        return amount;
+    }
+
+    private double extracted(double amount) {
         accountBalance -= amount;
         return amount;
     }
@@ -23,13 +32,16 @@ public abstract class BankAccount {
         return accountBalance;
     }
 
-    public void transfer(BankAccount targetAccountNumber, double amount) {
+    public void transfer(BankAccount targetAccount, double amount) {
         //kontrollera att targetAccountNumber finns
-        if (targetAccountNumber != null) {
+        if (targetAccount == null) {
             System.out.println("kontot hittades inte");
+        } else if (amount > accountBalance) {
+            System.out.println("Saldot är för lågt");
         } else {
-            this.accountBalance -= amount;
-            targetAccountNumber.accountBalance += amount;
+            accountBalance -= amount;
+            targetAccount.accountBalance += amount;
+            System.out.println("kontot hittades inte");
         }
     }
 
