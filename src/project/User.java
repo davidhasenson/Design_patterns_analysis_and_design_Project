@@ -6,24 +6,21 @@ public abstract class User {
     private int postalNr;
     private String city;
     private int personNr;
-    private String username;
-    private String password;
+    private String userName;
 
     public User (String name,
                  String streetAddress,
                  int postalNr,
                  String city,
                  int personNr,
-                 String username,
-                 String password) {
+                 String userName) {
 
         this.name = name;
         this.streetAddress = streetAddress;
         this.postalNr = postalNr;
         this.city = city;
         this.personNr = personNr;
-        this.username = username;
-        this.password = password;
+        this.userName = userName;
     }
 
     public String getName() {
@@ -46,17 +43,13 @@ public abstract class User {
         return personNr;
     }
 
-    public String getUsername() {
-        return username;
-    }
-
-    protected String getPassword() {
-        return password;
+    public String getUserName() {
+        return userName;
     }
 
     // För inloggning
     public boolean checkLogin(String username, String password) {
-        return this.username.equals(username) && this.password.equals(password);
+        return this.userName.equals(username);
     }
 
     // För Bank
