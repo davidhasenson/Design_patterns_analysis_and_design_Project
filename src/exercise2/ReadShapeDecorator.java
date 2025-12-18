@@ -1,23 +1,18 @@
 package exercise2;
 
 public class ReadShapeDecorator extends ShapeDecorator {
-
-    public Shape shape;
-
-    public ReadShapeDecorator(){
-
+    public ReadShapeDecorator(Shape decoratedShape) {
+        super(decoratedShape);
     }
 
     @Override
-    public void draw(){
-
+    public void draw() {
+        decoratedShape.draw();
+        setRedBorder(decoratedShape);
     }
 
-    private void setReadBorder(){
-
+    private void setRedBorder(Shape decoratedShape) {
+        System.out.println("Border Color: Red");
     }
-
 }
-
-
 

@@ -1,10 +1,15 @@
 package exercise2;
 
 public class DecoratorPatternDemo {
-
-    void main(){
-        ShapeDecorator shapeDecorator = new ShapeDecorator();
-        shapeDecorator.draw();
+    public static void main(String[] args) {
+        Shape circle = new Circle();
+        Shape redCircle = new ReadShapeDecorator(new Circle());
+        Shape redRectangle = new ReadShapeDecorator(new Rectangle());
+        System.out.println("Circle with normal border");
+        circle.draw();
+        System.out.println("\nCircle of red border");
+        redCircle.draw();
+        System.out.println("\nRectangle of red border");
+        redRectangle.draw();
     }
-
 }
