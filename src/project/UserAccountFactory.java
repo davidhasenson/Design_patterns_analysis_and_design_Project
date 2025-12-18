@@ -7,55 +7,104 @@ import java.util.Scanner;
 public class UserAccountFactory {
 
     private final ArrayList<User> accounts = new ArrayList<>();
+    private static UserAccountFactory instance = new UserAccountFactory();
 
-    public UserAccountFactory() {}
+    public UserAccountFactory() {
+    }
 
-    public User createAccount(){
+    public static UserAccountFactory getInstance() {
+        return instance;
+    }
 
+
+    public User createCustomerAccount() {
         Scanner input = new Scanner(System.in);
 
         System.out.println("\n ===Skapa konto===");
-        System.out.println("Välj typ:");
-        System.out.println("1) Kund");
-        System.out.println("2) Anställd");
-
-        int type = readInt(input, "Val:");
-
         String name = readLine(input, "Namn:");
         String streetAdress = readLine(input, "Adress:");
-        int postalNo = readInt(input, "Postnummmer:");
-        String postalPlace = readLine (input, "Postort:");
+        int postalNr = readInt(input, "Postnummer:");
+        String city = readLine(input, "Postort:");
         int personNr = readInt(input, "Personnummer(siffror):");
+        String userName = readLine(input, "Användarnamn: ");
 
-        if(findByPersonnr (personNr) != null) {
+        if (findByPersonNr(personNr) != null) {
             System.out.println("Konto finns redan med personnummer:" + personNr);
             return null;
         }
 
-        User newUser;
-
-        if (type == 1) {
-            String userName = readLine(input, "Användarnamn: ");
-            newUser = new Customers(userName, name, streetAdress, postalNo, postalPlace, personNr);
-        }
-        else if (type == 2) {
-            newUser = new Employee(name, streetAdress, postalNo, postalPlace, personNr);
-        }
-        else {
-            System.out.println("Ogiltigt val. Avbryter.");
-            return null;
-        }
-
+        User newUser = new Customer(name, streetAdress, postalNr, city, personNr, userName);
         accounts.add(newUser);
         System.out.println("Konto skapat: " + personNr);
         return newUser;
     }
 
-    public String deleteAccount(int personNr){
+    public User createEmployeeAccount() {
+        Scanner input = new Scanner(System.in);
 
-        for (int i = 0; i<accounts.size(); i++){
+        System.out.println("\n ===Skapa konto===");
+        String name = readLine(input, "Namn:");
+        String streetAdress = readLine(input, "Adress:");
+        int postalNr = readInt(input, "Postnummer:");
+        String city = readLine(input, "Postort:");
+        int personNr = readInt(input, "Personnummer(siffror):");
+        String userName = readLine(input, "Användarnamn: ");
+
+        if (findByPersonNr(personNr) != null) {
+            System.out.println("Konto finns redan med personnummer:" + personNr);
+            return null;
+        }
+
+        User newUser = new Employee(name, streetAdress, postalNr, city, personNr, userName);
+        accounts.add(newUser);
+        System.out.println("Konto skapat: " + personNr);
+        return newUser;
+    }
+
+//    public User createAccount() {
+//
+//        Scanner input = new Scanner(System.in);
+//
+//        System.out.println("\n ===Skapa konto===");
+//        System.out.println("Välj typ:");
+//        System.out.println("1) Kund");
+//        System.out.println("2) Anställd");
+//
+//        int type = readInt(input, "Val:");
+//
+//        String name = readLine(input, "Namn:");
+//        String streetAdress = readLine(input, "Adress:");
+//        int postalNr = readInt(input, "Postnummer:");
+//        String city = readLine(input, "Postort:");
+//        int personNr = readInt(input, "Personnummer(siffror):");
+//        String userName = readLine(input, "Användarnamn: ");
+//
+//        if (findByPersonNr(personNr) != null) {
+//            System.out.println("Konto finns redan med personnummer:" + personNr);
+//            return null;
+//        }
+//
+//        User newUser;
+//
+//        if (type == 1) {
+//            newUser = new Customer(name, streetAdress, postalNr, city, personNr, userName);
+//        } else if (type == 2) {
+//            newUser = new Employee(name, streetAdress, postalNr, city, personNr, userName);
+//        } else {
+//            System.out.println("Ogiltigt val. Avbryter.");
+//            return null;
+//        }
+//
+//        accounts.add(newUser);
+//        System.out.println("Konto skapat: " + personNr);
+//        return newUser;
+//    }
+
+    public String deleteAccount(int personNr) {
+
+        for (int i = 0; i < accounts.size(); i++) {
             User account = accounts.get(i);
-            if (account.getPersonNr() == personNr){
+            if (account.getPersonNr() == personNr) {
                 accounts.remove(i);
                 return "Konto borttaget: " + personNr;
             }
@@ -63,9 +112,9 @@ public class UserAccountFactory {
         return "Hittade inget konto med personnummer: " + personNr;
     }
 
-    private User findByPersonnr(int personNr){
-        for (User account : accounts){
-            if (account.getPersonnr() == personNr){
+    public User findByPersonNr(int personNr) {
+        for (User account : accounts) {
+            if (account.getPersonNr() == personNr) {
                 return account;
             }
         }
@@ -75,7 +124,7 @@ public class UserAccountFactory {
     private String readLine(Scanner input, String prompt) {
         System.out.println(prompt);
         String inputLine = input.nextLine();
-        while(inputLine.isBlank()){
+        while (inputLine.isBlank()) {
             System.out.println(prompt);
             inputLine = input.nextLine();
         }
@@ -83,13 +132,13 @@ public class UserAccountFactory {
     }
 
     private int readInt(Scanner input, String prompt) {
-        while (true){
+        while (true) {
             System.out.println(prompt);
             String inputLine = input.nextLine();
 
             try {
                 return Integer.parseInt(inputLine);
-            }catch (NumberFormatException e){
+            } catch (NumberFormatException e) {
                 System.out.println("Skriv ett hel tal.");
             }
         }

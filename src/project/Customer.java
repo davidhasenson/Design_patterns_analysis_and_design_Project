@@ -3,26 +3,25 @@ package project;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Customers extends User {
-    private List<String> accounts;
+public  class Customer extends User {
+    private List<BankAccount> accounts;
 
-    public Customers(String name,
+    public Customer(String name,
                     String streetAddress,
                     int postalNr,
                     String city,
                     int personNr,
-                    String username,
-                    String password) {
+                    String username) {
 
-        super(name, streetAddress, postalNr, city, personNr, username, password);
+        super(name, streetAddress, postalNr, city, personNr, username);
         this.accounts = new ArrayList<>();
     }
 
-    public void addAccount(String accountNumber) {
+    public void addAccount(BankAccount accountNumber) {
         accounts.add(accountNumber);
     }
 
-    public List<String> getAccounts() {
+    public List<BankAccount> getAccounts() {
         return accounts;
     }
 
@@ -33,16 +32,17 @@ public class Customers extends User {
 
     @Override
     public String toFileString() {
-        String acc = String.join(",", accounts);
+        //String acc = String.join(",", accounts);
 
         return getName() + ";" +
                 getStreetAddress() + ";" +
                 getPostalNr() + ";" +
                 getCity() + ";" +
                 getPersonNr() + ";" +
-                getUsername() + ";" +
-                getPassword() + ";";
+                getUserName() + ";" ;
+
 // Gör kontolista till text
 //              accountString;
     }
+
 }
