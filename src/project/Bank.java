@@ -11,15 +11,20 @@ public class Bank {
     private UserAccountFactory userAccountFactory;
     private BankAccount  bankAccount;
     private double customerAmount;
+
+    private final static String userAccountFile = "src/project/usersFile.ser";
+    private static File file = new File(userAccountFile);
     private BankAccountFactory bankAccountFactory;
 
     public Bank() {
+
         sc = new Scanner(System.in);
         userAccountFactory = UserAccountFactory.getInstance();
         bankAccountFactory = BankAccountFactory.getInstance();
+        startUp();
+        boolean loop = true;
 
         while (true) {
-            boolean loop = true;
             System.out.println("Vill du: " +
                     "\n1: Logga in " +
                     "\n2: Skapa ett användar konto?" +
@@ -37,6 +42,7 @@ public class Bank {
                     break;
             }
             //meny med alternativ?
+            System.out.println("test");
             if (user instanceof Customer) {
                 while (loop) {
                     System.out.println("Vad vill du göra? " +
@@ -55,13 +61,13 @@ public class Bank {
                                     "\n3: Debiteringskonto");
                             switch (sc.nextInt()) {
                                 case 1:
-                                    bankAccountFactory.createAccount(Account.SALARY_ACCOUNT);
+                                    bankAccountFactory.createAccount(BankAccountType.SALARY_ACCOUNT);
                                     break;
                                 case 2:
-                                    bankAccountFactory.createAccount(Account.SAVING_ACCOUNT);
+                                    bankAccountFactory.createAccount(BankAccountType.SAVING_ACCOUNT);
                                     break;
                                 case 3:
-                                    bankAccountFactory.createAccount(Account.DEBIT_ACCOUNT);
+                                    bankAccountFactory.createAccount(BankAccountType.DEBIT_ACCOUNT);
                                     break;
                             }
                             break;
@@ -72,13 +78,13 @@ public class Bank {
                                     "\n3: Debiteringskonto");
                             switch (sc.nextInt()) {
                                 case 1:
-                                    bankAccountFactory.deleteAccount(Account.SALARY_ACCOUNT);
+                                    bankAccountFactory.deleteAccount(BankAccountType.SALARY_ACCOUNT);
                                     break;
                                 case 2:
-                                    bankAccountFactory.deleteAccount(Account.SAVING_ACCOUNT);
+                                    bankAccountFactory.deleteAccount(BankAccountType.SAVING_ACCOUNT);
                                     break;
                                 case 3:
-                                    bankAccountFactory.deleteAccount(Account.DEBIT_ACCOUNT);
+                                    bankAccountFactory.deleteAccount(BankAccountType.DEBIT_ACCOUNT);
                                     break;
                             }
                             break;
@@ -162,19 +168,37 @@ public class Bank {
 
     }
 
+    private void startUp() {
+        sc = new Scanner(System.in);
+        userAccountFactory = UserAccountFactory.getInstance();
+        ArrayList<User> accounts = FileHandler.readFromFile(file);
+        bankAccountFactory = BankAccountFactory.getInstance();
+        if (accounts != null) {
+            userAccountFactory.setAccounts(accounts);
+            System.out.println("Accounts file found");
+        }
+        if (accounts == null) {
+            System.out.println("No users file found");
+        }
+    }
+
     private void shutDownSystem() {
-        // FileHandler.writeToFile(userAccountFactory.getAccounts());
+        FileHandler.writeToFile(userAccountFactory.getAccounts(), file);
         System.out.println("konton sparade");
         System.exit(0);
     }
 
     private void login() {
-        try {
-            System.out.println("Skriv in personnummer.: ");
-            sc = new Scanner(System.in);
-            this.personNr = Integer.parseInt(sc.nextLine());
-            this.user = userAccountFactory.findByPersonNr(personNr);
 
+        System.out.println("Skriv in personnummer: ");
+        try {
+            User user = userAccountFactory.findByPersonNr(sc.nextInt());
+            if (user != null) {
+                this.user = user;
+                System.out.println("Användare inloggad");
+            } else {
+                System.out.println("Användaren hittades inte.");
+            }
         } catch (Exception e) {
             e.getMessage();
         }

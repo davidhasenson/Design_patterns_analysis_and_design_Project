@@ -61,45 +61,6 @@ public class UserAccountFactory {
         return newUser;
     }
 
-//    public User createAccount() {
-//
-//        Scanner input = new Scanner(System.in);
-//
-//        System.out.println("\n ===Skapa konto===");
-//        System.out.println("Välj typ:");
-//        System.out.println("1) Kund");
-//        System.out.println("2) Anställd");
-//
-//        int type = readInt(input, "Val:");
-//
-//        String name = readLine(input, "Namn:");
-//        String streetAdress = readLine(input, "Adress:");
-//        int postalNr = readInt(input, "Postnummer:");
-//        String city = readLine(input, "Postort:");
-//        int personNr = readInt(input, "Personnummer(siffror):");
-//        String userName = readLine(input, "Användarnamn: ");
-//
-//        if (findByPersonNr(personNr) != null) {
-//            System.out.println("Konto finns redan med personnummer:" + personNr);
-//            return null;
-//        }
-//
-//        User newUser;
-//
-//        if (type == 1) {
-//            newUser = new Customer(name, streetAdress, postalNr, city, personNr, userName);
-//        } else if (type == 2) {
-//            newUser = new Employee(name, streetAdress, postalNr, city, personNr, userName);
-//        } else {
-//            System.out.println("Ogiltigt val. Avbryter.");
-//            return null;
-//        }
-//
-//        accounts.add(newUser);
-//        System.out.println("Konto skapat: " + personNr);
-//        return newUser;
-//    }
-
     public String deleteAccount(int personNr) {
 
         for (int i = 0; i < accounts.size(); i++) {

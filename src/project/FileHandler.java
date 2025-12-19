@@ -3,16 +3,13 @@ package project;
 import java.io.*;
 import java.util.ArrayList;
 
-public class FileHandler implements Serializable {
-
-    private final static String userAccountFactoryFile = "src/project/usersFile";
-
+public class FileHandler {
 
     FileHandler() {
     }
 
-    public static void writeToFile(ArrayList<User> accounts) {
-        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(userAccountFactoryFile))) {
+    public static void writeToFile(ArrayList<User> accounts, File file) {
+        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(file))) {
             oos.writeObject(accounts);
         } catch (FileNotFoundException e) {
             throw new RuntimeException(e);
@@ -21,19 +18,15 @@ public class FileHandler implements Serializable {
         }
     }
 
-    public static ArrayList<User> readFromFile() {
-        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(userAccountFactoryFile))) {
-            Object obj = ois.readObject();
-            if (obj != null) {
-                return (ArrayList<User>) obj;
-            } else {
-                System.out.println("No users file found");
-            }
+    public static ArrayList<User> readFromFile(File file) {
+        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(file))) {
+            return (ArrayList<User>) ois.readObject();
         } catch (IOException e) {
             e.printStackTrace();
         } catch (ClassNotFoundException e) {
             e.printStackTrace();
         }
+        System.out.println("No file found");
         return null;
     }
 }
