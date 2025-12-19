@@ -70,13 +70,13 @@ public class Bank {
                                     "\n3: Debiteringskonto");
                             switch (sc.nextInt()) {
                                 case 1:
-                                    //radera konto
+                                    bankAccountFactory.deleteAccount(Account.SALARY_ACCOUNT);
                                     break;
                                 case 2:
-                                    //radera konto
+                                    bankAccountFactory.deleteAccount(Account.SAVING_ACCOUNT);
                                     break;
                                 case 3:
-                                    //radera konto
+                                    bankAccountFactory.deleteAccount(Account.DEBIT_ACCOUNT);
                                     break;
                             }
                             break;

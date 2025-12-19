@@ -4,8 +4,8 @@ public class SavingsAccount extends BankAccount{
 
     private double interestRate = 0;
 
-    public SavingsAccount(int accountNumber, double interestRate) {
-        super(accountNumber);
+    public SavingsAccount(int accountNumber, Account accountType, double interestRate) {
+        super(accountNumber, accountType);
         setInterestRate(interestRate);
     }
 
