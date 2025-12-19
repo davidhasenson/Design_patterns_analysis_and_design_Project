@@ -1,5 +1,6 @@
 package project;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -9,15 +10,13 @@ public class Bank {
     private Scanner sc;
     private User user;
     private UserAccountFactory userAccountFactory;
+    private final static String userAccountFile = "src/project/usersFile.ser";
+    private static File file = new File(userAccountFile);
 
     public Bank() {
-        userAccountFactory = UserAccountFactory.getInstance();
-//        ArrayList<User> accounts = FileHandler.readFromFile();
-//        if (accounts != null) {
-//            userAccountFactory.setAccounts(accounts);
-//        }
+        startUp();
+        boolean loop = true;
         while (true) {
-            boolean loop = true;
             System.out.println("Vill du: " +
                     "\n1: Logga in " +
                     "\n2: Skapa ett konto?" +
@@ -35,6 +34,7 @@ public class Bank {
                     break;
             }
             //meny med alternativ?
+            System.out.println("test");
             if (user instanceof Customer) {
                 while (loop) {
                     System.out.println("Vad vill du göra? " +
@@ -117,19 +117,36 @@ public class Bank {
 
     }
 
+    private void startUp() {
+        sc = new Scanner(System.in);
+        userAccountFactory = UserAccountFactory.getInstance();
+        ArrayList<User> accounts = FileHandler.readFromFile(file);
+        if (accounts != null) {
+            userAccountFactory.setAccounts(accounts);
+            System.out.println("Accounts file found");
+        }
+        if (accounts == null) {
+            System.out.println("No users file found");
+        }
+    }
+
     private void shutDownSystem() {
-       // FileHandler.writeToFile(userAccountFactory.getAccounts());
+        FileHandler.writeToFile(userAccountFactory.getAccounts(), file);
         System.out.println("konton sparade");
         System.exit(0);
     }
 
     private void login() {
-        try {
-            System.out.println("Skriv in personnummer.: ");
-            sc = new Scanner(System.in);
-            this.personNr = Integer.parseInt(sc.nextLine());
-            this.user = userAccountFactory.findByPersonNr(personNr);
 
+        System.out.println("Skriv in personnummer: ");
+        try {
+            User user = userAccountFactory.findByPersonNr(sc.nextInt());
+            if (user != null) {
+                this.user = user;
+                System.out.println("Användare inloggad");
+            } else {
+                System.out.println("Användaren hittades inte.");
+            }
         } catch (Exception e) {
             e.getMessage();
         }
