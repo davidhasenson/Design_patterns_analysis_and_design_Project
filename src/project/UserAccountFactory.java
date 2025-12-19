@@ -6,7 +6,7 @@ import java.util.Scanner;
 
 public class UserAccountFactory {
 
-    private final ArrayList<User> accounts = new ArrayList<>();
+    private static ArrayList<User> accounts = new ArrayList<>();
     private static UserAccountFactory instance = new UserAccountFactory();
 
     public UserAccountFactory() {
@@ -143,4 +143,13 @@ public class UserAccountFactory {
             }
         }
     }
+
+    public ArrayList<User> getAccounts() {
+        return accounts;
+    }
+
+    public void setAccounts(ArrayList<User> accounts) {
+        this.accounts = accounts;
+    }
+
 }

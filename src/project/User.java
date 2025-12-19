@@ -1,6 +1,8 @@
 package project;
 
-public abstract class User {
+import java.io.Serializable;
+
+public abstract class User implements Serializable {
     private String name;
     private String streetAddress;
     private int postalNr;

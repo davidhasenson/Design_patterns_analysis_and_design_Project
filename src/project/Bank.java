@@ -1,5 +1,6 @@
 package project;
 
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Bank {
@@ -11,74 +12,115 @@ public class Bank {
 
     public Bank() {
         userAccountFactory = UserAccountFactory.getInstance();
-        System.out.println("Vill du: " +
-                "\n1: logga in " +
-                "\n2: skapa ett konto?");
-        sc = new Scanner(System.in);
-        int option = sc.nextInt();
-        if (option == 1) {
-            login();
-        } else if (option == 2) {
-            System.out.println("inte implementerat än.");
-            createUserAccount();
+        ArrayList<User> accounts = FileHandler.readFromFile();
+        if (accounts != null) {
+            userAccountFactory.setAccounts(accounts);
         }
-        //meny med alternativ?
-        if (user instanceof Customer) {
-            while (true) {
-                System.out.println("Vad vill du göra? " +
-                        "\n1: skapa ett konto." +
-                        "\n2: Ta bort ett konto" +
-                        "\n3: visa alla konton" +
-                        "\n4: sätta in pengar" +
-                        "\n5: ta ut pengar" +
-                        "\n6: föra över pengar");
-                switch (sc.nextInt()) {
-                    case 1:
-                        System.out.println("Vilken typ av konto vill du skapa? " +
-                                "\n1: Lönekonto " +
-                                "\n2: Sparkonto" +
-                                "\n3: Debiteringskonto");
-                        switch (sc.nextInt()) {
-                            case 1:
-                                //skapa konto
-                                break;
-                            case 2:
-                                //skapa konto
-                                break;
-                            case 3:
-                                //skapa konto
-                                break;
-                        }
-                        break;
-                    case 2:
-                        break;
-                    case 3:
-                        break;
-                    case 4:
-                        break;
-                    case 5:
-                        break;
-                    case 6:
-                        break;
+        while (true) {
+            boolean loop = true;
+            System.out.println("Vill du: " +
+                    "\n1: Logga in " +
+                    "\n2: Skapa ett konto?" +
+                    "\n3: Avsluta systemet");
 
+            switch (sc.nextInt()) {
+                case 1:
+                    login();
+                    break;
+                case 2:
+                    createUserAccount();
+                    break;
+                case 3:
+                    shutDownSystem();
+                    break;
+            }
+            //meny med alternativ?
+            if (user instanceof Customer) {
+                while (loop) {
+                    System.out.println("Vad vill du göra? " +
+                            "\n1: Skapa ett bankkonto." + // TODO - Gerald
+                            "\n2: Ta bort ett bankkonto" + // TODO - Gerald
+                            "\n3: Visa alla bankkonton" +
+                            "\n4: Sätta in pengar" +
+                            "\n5: Ta ut pengar" +
+                            "\n6: Föra över pengar" +
+                            "\n7: Logga ut");
+                    switch (sc.nextInt()) {
+                        case 1:
+                            System.out.println("Vilken typ av konto vill du skapa? " +
+                                    "\n1: Lönekonto " +
+                                    "\n2: Sparkonto" +
+                                    "\n3: Debiteringskonto");
+                            switch (sc.nextInt()) {
+                                case 1:
+                                    //skapa konto
+                                    break;
+                                case 2:
+                                    //skapa konto
+                                    break;
+                                case 3:
+                                    //skapa konto
+                                    break;
+                            }
+                            break;
+                        case 2:
+                            System.out.println("Vilken typ av konto vill du radera? " +
+                                    "\n1: Lönekonto " +
+                                    "\n2: Sparkonto" +
+                                    "\n3: Debiteringskonto");
+                            switch (sc.nextInt()) {
+                                case 1:
+                                    //radera konto
+                                    break;
+                                case 2:
+                                    //radera konto
+                                    break;
+                                case 3:
+                                    //radera konto
+                                    break;
+                            }
+                            break;
+                        case 3:
+                            // TODO visa alla bankkonton"
+                            break;
+                        case 4:
+                            // TODO sätta in pengar
+                            break;
+                        case 5:
+                            // TODO ta ut pengar
+                            break;
+                        case 6:
+                            // TODO föra över pengar
+                            break;
+                        case 7:
+                            user = null;
+                            loop = false;
+                            break;
+                    }
                 }
-
+            }
+            if (user instanceof Employee) {
+                while (true) {
+                    System.out.println("Vad vill du göra? " +
+                            "\n1: Skapa ett nytt Employee konto" +
+                            "\n2 ");
+                    switch (sc.nextInt()) {
+                        case 1:
+                            userAccountFactory.createEmployeeAccount();
+                            break;
+                        case 2:
+                            break;
+                    }
+                }
             }
         }
-        if (user instanceof Employee) {
-            while (true) {
-                System.out.println("Vad vill du göra? " +
-                        "\n1: skaoa ett nytt employee konto" +
-                        "\n2 ");
-                switch (sc.nextInt()) {
-                    case 1:
-                        userAccountFactory.createEmployeeAccount();
-                        break;
-                    case 2:
-                        break;
-                }
-            }
-        }
+
+    }
+
+    private void shutDownSystem() {
+        FileHandler.writeToFile(userAccountFactory.getAccounts());
+        System.out.println("konton sparade");
+        System.exit(0);
     }
 
     private void login() {
@@ -95,7 +137,6 @@ public class Bank {
     }
 
     public void createUserAccount() {
-        userAccountFactory.createCustomerAccount();
+        user = userAccountFactory.createCustomerAccount();
     }
-
 }
