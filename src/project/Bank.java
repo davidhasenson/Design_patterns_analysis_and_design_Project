@@ -1,6 +1,5 @@
 package project;
 
-import java.io.File;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -10,13 +9,15 @@ public class Bank {
     private Scanner sc;
     private User user;
     private UserAccountFactory userAccountFactory;
+    private BankAccount  bankAccount;
+    private double customerAmount;
 
     private final static String userAccountFile = "src/project/usersFile.ser";
     private static File file = new File(userAccountFile);
     private BankAccountFactory bankAccountFactory;
 
     public Bank() {
-       
+
         sc = new Scanner(System.in);
         userAccountFactory = UserAccountFactory.getInstance();
         bankAccountFactory = BankAccountFactory.getInstance();
@@ -90,12 +91,55 @@ public class Bank {
                         case 3:
                             // TODO visa alla bankkonton"
                             break;
+
                         case 4:
-                            // TODO sätta in pengar
+
+                            if(bankAccount == null) {
+                                System.out.println("Du har inget valt konto ännu");
+                                break;
+                            }
+
+                            System.out.println("Vilket konto vill du sätta in pengar på?");
+
+                            // TODO val av konto
+
+                            System.out.println("Hur mycket pengar vill du sätta in?");
+                            customerAmount = sc.nextDouble();
+
+                            if (customerAmount <= 0) {
+                                System.out.println("Beloppet måste vara större än 0.");
+                                break;
+                            }
+                            bankAccount.deposit(customerAmount);
+
+                            System.out.println("Saldot på kontot är: " + bankAccount.getBalance() +
+                                    "kr efter insättning");
                             break;
+
                         case 5:
-                            // TODO ta ut pengar
+
+                            if(bankAccount == null) {
+                                System.out.println("Du har inget valt konto ännu");
+                                break;
+                            }
+
+                            System.out.println("Vilket konto vill du ta ut pengar från?");
+
+                            // TODO val av konto
+
+                            System.out.println("Hur mycket pengar vill du ta ut?");
+                            customerAmount = sc.nextDouble();
+
+                            if (customerAmount <= 0) {
+                                System.out.println("Beloppet måste vara större än 0.");
+                                break;
+                            }
+                            bankAccount.withdraw(customerAmount);
+
+                            System.out.println("Saldot på kontot är: " + bankAccount.getBalance() +
+                                    "kr efter uttag");
                             break;
+
                         case 6:
                             // TODO föra över pengar
                             break;
