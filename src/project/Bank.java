@@ -9,19 +9,18 @@ public class Bank {
     private Scanner sc;
     private User user;
     private UserAccountFactory userAccountFactory;
+    private BankAccountFactory bankAccountFactory;
 
     public Bank() {
         sc = new Scanner(System.in);
         userAccountFactory = UserAccountFactory.getInstance();
-//        ArrayList<User> accounts = FileHandler.readFromFile();
-//        if (accounts != null) {
-//            userAccountFactory.setAccounts(accounts);
-//        }
+        bankAccountFactory = BankAccountFactory.getInstance();
+
         while (true) {
             boolean loop = true;
             System.out.println("Vill du: " +
                     "\n1: Logga in " +
-                    "\n2: Skapa ett konto?" +
+                    "\n2: Skapa ett användar konto?" +
                     "\n3: Avsluta systemet");
 
             switch (sc.nextInt()) {
@@ -54,13 +53,13 @@ public class Bank {
                                     "\n3: Debiteringskonto");
                             switch (sc.nextInt()) {
                                 case 1:
-                                    //skapa konto
+                                    bankAccountFactory.createAccount(Account.SALARY_ACCOUNT);
                                     break;
                                 case 2:
-                                    //skapa konto
+                                    bankAccountFactory.createAccount(Account.SAVING_ACCOUNT);
                                     break;
                                 case 3:
-                                    //skapa konto
+                                    bankAccountFactory.createAccount(Account.DEBIT_ACCOUNT);
                                     break;
                             }
                             break;
@@ -71,13 +70,13 @@ public class Bank {
                                     "\n3: Debiteringskonto");
                             switch (sc.nextInt()) {
                                 case 1:
-                                    //radera konto
+                                    bankAccountFactory.deleteAccount(Account.SALARY_ACCOUNT);
                                     break;
                                 case 2:
-                                    //radera konto
+                                    bankAccountFactory.deleteAccount(Account.SAVING_ACCOUNT);
                                     break;
                                 case 3:
-                                    //radera konto
+                                    bankAccountFactory.deleteAccount(Account.DEBIT_ACCOUNT);
                                     break;
                             }
                             break;
