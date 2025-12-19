@@ -45,12 +45,12 @@ public class BankAccountFactory {
     public void deleteAccount(Account accountType) {
         for(BankAccount bankAccount : bankAccounts) {
             switch (accountType) {
-                case SALARY_ACCOUNT ->
-                        System.out.println("SALARY_ACCOUNT:" + bankAccount.getAccountNumber());
-                case SAVING_ACCOUNT ->
-                        System.out.println("SAVING_ACCOUNT:" + bankAccount.getAccountNumber());
-                case DEBIT_ACCOUNT ->
-                        System.out.println("DEBIT_ACCOUNT:" + bankAccount.getAccountNumber());
+                case Account.SALARY_ACCOUNT ->
+                        System.out.println(Account.SALARY_ACCOUNT.account + ": " + bankAccount.getAccountNumber() + " deleted!");
+                case Account.SAVING_ACCOUNT ->
+                        System.out.println(Account.SAVING_ACCOUNT.account + ": " + bankAccount.getAccountNumber() + " deleted!");
+                case Account.DEBIT_ACCOUNT ->
+                        System.out.println(Account.DEBIT_ACCOUNT.account + ": " + bankAccount.getAccountNumber() + " deleted!");
             }
         }
     }
