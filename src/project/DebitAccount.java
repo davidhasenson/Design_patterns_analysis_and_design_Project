@@ -4,7 +4,7 @@ public class DebitAccount extends BankAccount{
 
     private double charge;
 
-    public DebitAccount(int accountNumber, Account accountType, double charge) {
+    public DebitAccount(int accountNumber, BankAccountType accountType, double charge) {
         super(accountNumber, accountType);
         setCharge(charge);
     }

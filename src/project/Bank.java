@@ -12,7 +12,7 @@ public class Bank {
     private UserAccountFactory userAccountFactory;
 
     private final static String userAccountFile = "src/project/usersFile.ser";
-    private static File file = new File(userAccountFile)
+    private static File file = new File(userAccountFile);
     private BankAccountFactory bankAccountFactory;
 
     public Bank() {
@@ -60,13 +60,13 @@ public class Bank {
                                     "\n3: Debiteringskonto");
                             switch (sc.nextInt()) {
                                 case 1:
-                                    bankAccountFactory.createAccount(Account.SALARY_ACCOUNT);
+                                    bankAccountFactory.createAccount(BankAccountType.SALARY_ACCOUNT);
                                     break;
                                 case 2:
-                                    bankAccountFactory.createAccount(Account.SAVING_ACCOUNT);
+                                    bankAccountFactory.createAccount(BankAccountType.SAVING_ACCOUNT);
                                     break;
                                 case 3:
-                                    bankAccountFactory.createAccount(Account.DEBIT_ACCOUNT);
+                                    bankAccountFactory.createAccount(BankAccountType.DEBIT_ACCOUNT);
                                     break;
                             }
                             break;
@@ -77,13 +77,13 @@ public class Bank {
                                     "\n3: Debiteringskonto");
                             switch (sc.nextInt()) {
                                 case 1:
-                                    bankAccountFactory.deleteAccount(Account.SALARY_ACCOUNT);
+                                    bankAccountFactory.deleteAccount(BankAccountType.SALARY_ACCOUNT);
                                     break;
                                 case 2:
-                                    bankAccountFactory.deleteAccount(Account.SAVING_ACCOUNT);
+                                    bankAccountFactory.deleteAccount(BankAccountType.SAVING_ACCOUNT);
                                     break;
                                 case 3:
-                                    bankAccountFactory.deleteAccount(Account.DEBIT_ACCOUNT);
+                                    bankAccountFactory.deleteAccount(BankAccountType.DEBIT_ACCOUNT);
                                     break;
                             }
                             break;

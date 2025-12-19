@@ -1,11 +1,11 @@
 package project;
 
 public abstract class BankAccount {
-    protected Enum<Account> accountType;
+    protected Enum<BankAccountType> accountType;
     protected final int accountNumber;
     protected double accountBalance;
 
-    public BankAccount(int accountNumber, Enum<Account> accountType) {
+    public BankAccount(int accountNumber, Enum<BankAccountType> accountType) {
         this.accountNumber = accountNumber;
         this.accountBalance = 0;
         this.accountType = accountType;
