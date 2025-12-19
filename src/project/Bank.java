@@ -11,6 +11,7 @@ public class Bank {
     private UserAccountFactory userAccountFactory;
 
     public Bank() {
+        sc = new Scanner(System.in);
         userAccountFactory = UserAccountFactory.getInstance();
 //        ArrayList<User> accounts = FileHandler.readFromFile();
 //        if (accounts != null) {
@@ -118,7 +119,7 @@ public class Bank {
     }
 
     private void shutDownSystem() {
-       // FileHandler.writeToFile(userAccountFactory.getAccounts());
+        // FileHandler.writeToFile(userAccountFactory.getAccounts());
         System.out.println("konton sparade");
         System.exit(0);
     }
