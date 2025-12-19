@@ -111,7 +111,27 @@ public class Bank {
                             break;
 
                         case 5:
-                            // TODO ta ut pengar
+
+                            if(bankAccount == null) {
+                                System.out.println("Du har inget valt konto ännu");
+                                break;
+                            }
+
+                            System.out.println("Vilket konto vill du ta ut pengar från?");
+
+                            // TODO val av konto
+
+                            System.out.println("Hur mycket pengar vill du ta ut?");
+                            customerAmount = sc.nextDouble();
+
+                            if (customerAmount <= 0) {
+                                System.out.println("Beloppet måste vara större än 0.");
+                                break;
+                            }
+                            bankAccount.withdraw(customerAmount);
+
+                            System.out.println("Saldot på kontot är: " + bankAccount.getBalance() +
+                                    "kr efter uttag");
                             break;
 
                         case 6:
