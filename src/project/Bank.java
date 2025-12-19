@@ -9,6 +9,8 @@ public class Bank {
     private Scanner sc;
     private User user;
     private UserAccountFactory userAccountFactory;
+    private BankAccount  bankAccount;
+    private double customerAmount;
 
     public Bank() {
         userAccountFactory = UserAccountFactory.getInstance();
@@ -83,12 +85,35 @@ public class Bank {
                         case 3:
                             // TODO visa alla bankkonton"
                             break;
+
                         case 4:
-                            // TODO sätta in pengar
+
+                            if(bankAccount == null) {
+                                System.out.println("Du har inget valt konto ännu");
+                                break;
+                            }
+
+                            System.out.println("Vilket konto vill du sätta in pengar på?");
+
+                            // TODO val av konto
+
+                            System.out.println("Hur mycket pengar vill du sätta in?");
+                            customerAmount = sc.nextDouble();
+
+                            if (customerAmount <= 0) {
+                                System.out.println("Beloppet måste vara större än 0.");
+                                break;
+                            }
+                            bankAccount.deposit(customerAmount);
+
+                            System.out.println("Saldot på kontot är: " + bankAccount.getBalance() +
+                                    "kr efter insättning");
                             break;
+
                         case 5:
                             // TODO ta ut pengar
                             break;
+
                         case 6:
                             // TODO föra över pengar
                             break;
