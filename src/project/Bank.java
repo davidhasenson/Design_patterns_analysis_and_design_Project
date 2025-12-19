@@ -12,10 +12,10 @@ public class Bank {
 
     public Bank() {
         userAccountFactory = UserAccountFactory.getInstance();
-        ArrayList<User> accounts = FileHandler.readFromFile();
-        if (accounts != null) {
-            userAccountFactory.setAccounts(accounts);
-        }
+//        ArrayList<User> accounts = FileHandler.readFromFile();
+//        if (accounts != null) {
+//            userAccountFactory.setAccounts(accounts);
+//        }
         while (true) {
             boolean loop = true;
             System.out.println("Vill du: " +
@@ -118,7 +118,7 @@ public class Bank {
     }
 
     private void shutDownSystem() {
-        FileHandler.writeToFile(userAccountFactory.getAccounts());
+       // FileHandler.writeToFile(userAccountFactory.getAccounts());
         System.out.println("konton sparade");
         System.exit(0);
     }
