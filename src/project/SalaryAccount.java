@@ -3,8 +3,8 @@ package project;
 public class SalaryAccount extends BankAccount {
     private double monthlySalary;
 
-    public SalaryAccount(int accountNumber, BankAccountType accountType, double monthlySalary) {
-        super(accountNumber, accountType);
+    public SalaryAccount(User user, int accountNumber, BankAccountType accountType, double monthlySalary) {
+        super(user, accountNumber, accountType);
         setMonthlySalary(monthlySalary);
     }
 
