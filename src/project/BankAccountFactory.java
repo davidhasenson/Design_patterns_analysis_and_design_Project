@@ -1,6 +1,7 @@
 package project;
 
 import java.util.ArrayList;
+import java.util.InputMismatchException;
 import java.util.Random;
 import java.util.Scanner;
 
@@ -52,5 +53,63 @@ public class BankAccountFactory {
                         System.out.println(BankAccountType.DEBIT_ACCOUNT.account + ": " + bankAccount.getAccountNumber() + " deleted!");
             }
         }
+    }
+
+    public void handleDeposit(BankAccount bankAccount, Scanner sc) {
+
+        if (bankAccount == null) {
+            System.out.println("Du har inget valt konto ännu");
+            return;
+        }
+
+        System.out.println("Vilket konto vill du sätta in pengar på?");
+        double customerAmount;
+
+        try {
+            customerAmount = sc.nextDouble();
+        }catch (InputMismatchException e){
+            System.out.println("Ogiltig inmatning. Ange ett tal.");
+            sc.nextLine();
+            return;
+        }
+
+        if (customerAmount <= 0) {
+            System.out.println("Beloppet måste vara större än 0.");
+            return;
+        }
+        bankAccount.deposit(customerAmount);
+        System.out.println(" Saldot på kontot är: " + bankAccount.getBalance() + " kr efter insättning");
+    }
+
+    public void handleWithdraw(BankAccount bankAccount, Scanner sc) {
+
+        if (bankAccount == null) {
+            System.out.println("Du har inget valt konto ännu");
+            return;
+        }
+
+        System.out.println("Vilket konto vill du ta ut pengar ifrån?");
+        double customerAmount = 0;
+
+        try {
+            customerAmount = sc.nextDouble();
+        } catch (InputMismatchException e){
+            System.out.println("Ogiltig inmatning. Ange ett tal.");
+            sc.nextLine();
+        }
+
+        if (customerAmount <= 0) {
+            System.out.println("Beloppet måste vara större än 0.");
+            return;
+        }
+
+        double withdrawn = bankAccount.withdraw(customerAmount);
+
+        if (withdrawn == 0) {
+            return;
+        }
+
+        System.out.println("Uttaget klart: " + withdrawn + " kr.");
+        System.out.println(" Saldot på kontot är: " + bankAccount.getBalance() + " kr efter uttag");
     }
 }

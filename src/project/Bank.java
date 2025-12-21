@@ -1,5 +1,6 @@
 package project;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -94,50 +95,12 @@ public class Bank {
 
                         case 4:
 
-                            if(bankAccount == null) {
-                                System.out.println("Du har inget valt konto ännu");
-                                break;
-                            }
-
-                            System.out.println("Vilket konto vill du sätta in pengar på?");
-
-                            // TODO val av konto
-
-                            System.out.println("Hur mycket pengar vill du sätta in?");
-                            customerAmount = sc.nextDouble();
-
-                            if (customerAmount <= 0) {
-                                System.out.println("Beloppet måste vara större än 0.");
-                                break;
-                            }
-                            bankAccount.deposit(customerAmount);
-
-                            System.out.println("Saldot på kontot är: " + bankAccount.getBalance() +
-                                    "kr efter insättning");
+                            bankAccountFactory.handleDeposit( bankAccount, sc);
                             break;
 
                         case 5:
 
-                            if(bankAccount == null) {
-                                System.out.println("Du har inget valt konto ännu");
-                                break;
-                            }
-
-                            System.out.println("Vilket konto vill du ta ut pengar från?");
-
-                            // TODO val av konto
-
-                            System.out.println("Hur mycket pengar vill du ta ut?");
-                            customerAmount = sc.nextDouble();
-
-                            if (customerAmount <= 0) {
-                                System.out.println("Beloppet måste vara större än 0.");
-                                break;
-                            }
-                            bankAccount.withdraw(customerAmount);
-
-                            System.out.println("Saldot på kontot är: " + bankAccount.getBalance() +
-                                    "kr efter uttag");
+                            bankAccountFactory.handleWithdraw( bankAccount, sc);
                             break;
 
                         case 6:
