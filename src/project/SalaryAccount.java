@@ -1,6 +1,8 @@
 package project;
 
-public class SalaryAccount extends BankAccount {
+import java.io.Serializable;
+
+public class SalaryAccount extends BankAccount implements Serializable {
     private double monthlySalary;
 
     public SalaryAccount(User user, int accountNumber, BankAccountType accountType, double monthlySalary) {

@@ -1,6 +1,8 @@
 package project;
 
-public abstract class BankAccount {
+import java.io.Serializable;
+
+public abstract class BankAccount implements Serializable {
     protected Enum<BankAccountType> accountType;
     protected final int accountNumber;
     protected double accountBalance;

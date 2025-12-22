@@ -1,6 +1,8 @@
 package project;
 
-public class DebitAccount extends BankAccount{
+import java.io.Serializable;
+
+public class DebitAccount extends BankAccount implements Serializable {
 
     private double charge;
 

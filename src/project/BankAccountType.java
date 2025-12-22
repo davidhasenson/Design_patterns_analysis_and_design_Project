@@ -1,6 +1,8 @@
 package project;
 
-public enum BankAccountType {
+import java.io.Serializable;
+
+public enum BankAccountType implements Serializable {
     SALARY_ACCOUNT ("Salary BankAccountType"),
     SAVING_ACCOUNT ("Saving BankAccountType"),
     DEBIT_ACCOUNT ("Debit BankAccountType");

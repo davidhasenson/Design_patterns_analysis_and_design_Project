@@ -1,6 +1,8 @@
 package project;
 
-public class SavingsAccount extends BankAccount{
+import java.io.Serializable;
+
+public class SavingsAccount extends BankAccount implements Serializable {
 
     private double interestRate = 0;
 
