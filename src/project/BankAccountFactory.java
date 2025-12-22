@@ -24,6 +24,7 @@ public class BankAccountFactory implements Serializable {
 
     public void createAccount(User user, BankAccountType accountType) {
         int accountNo = random.nextInt(100000, 999999);
+        //kontrolera att inte kontonummret redan finns
 
         switch (accountType) {
             case SALARY_ACCOUNT -> {
@@ -178,6 +179,84 @@ public class BankAccountFactory implements Serializable {
 
         System.out.println("Uttaget klart: " + withdrawn + " kr.");
         System.out.println(" Saldot på kontot är: " + b.getBalance() + " kr efter uttag");
+    }
+
+    public void transferMoney(User user) {
+        showAllAccount(user);
+        boolean foundAccount1 = false;
+
+        System.out.println("Vilket konto vill du överföra pengar från?");
+        int accountNrOut;
+
+        try {
+            accountNrOut = sc.nextInt();
+        } catch (InputMismatchException e) {
+            System.out.println("Ogiltig inmatning. Ange ett konto.");
+            sc.nextLine();
+            return;
+        }
+        BankAccount baOut = null;
+        for (BankAccount ba : bankAccounts) {
+            if (accountNrOut == ba.getAccountNumber()) {
+                baOut = ba;
+                foundAccount1 = true;
+                break;
+            }
+        }
+
+        if (!foundAccount1) {
+            System.out.println("User name does not have an " + accountNrOut + " account!");
+            return;
+        }
+
+        System.out.println("Vilket konto vill du sätta in pengar på?");
+        int accountNrIn;
+        boolean foundAccount2 = false;
+
+        try {
+            accountNrIn = sc.nextInt();
+        } catch (InputMismatchException e) {
+            System.out.println("Ogiltig inmatning. Ange ett konto.");
+            sc.nextLine();
+            return;
+        }
+        BankAccount baIn = null;
+        for (BankAccount ba : bankAccounts) {
+            if (accountNrIn == ba.getAccountNumber()) {
+                baIn = ba;
+                foundAccount2 = true;
+                break;
+            }
+        }
+
+        if (!foundAccount2) {
+            System.out.println("User name does not have an " + accountNrIn + " account!");
+            return;
+        }
+
+        double customerAmount;
+        System.out.println("Hur mycket vill du överföra?");
+        try {
+            customerAmount = sc.nextDouble();
+        } catch (InputMismatchException e) {
+            System.out.println("Ogiltig inmatning. Ange ett tal.");
+            sc.nextLine();
+            return;
+        }
+
+        if (customerAmount <= 0) {
+            System.out.println("Beloppet måste vara större än 0.");
+            return;
+        }
+
+        if (baOut.getBalance() >= customerAmount) {
+            baOut.withdraw(customerAmount);
+            baIn.deposit(customerAmount);
+            System.out.println("Pengar har överförts.");
+        } else {
+            System.out.println("Inte tillräckligt med pengar på kontot.");
+            return;
+        }
     }
 
     public ArrayList<BankAccount> getBankAccounts() {

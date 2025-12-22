@@ -139,7 +139,7 @@ public class Bank {
                     break;
 
                 case 6:
-                    // TODO föra över pengar
+                    bankAccountFactory.transferMoney(user);
                     break;
                 case 7:
                     user = null;
@@ -189,7 +189,9 @@ public class Bank {
         } else {
             System.out.println("Misslyckades med att spara filen.");
         }
+
         System.out.println(bankAccountFactory.getBankAccounts().size());
+
         if (FileHandler.writeToFile(bankAccountFactory.getBankAccounts(), file1)) {
             System.out.println("Bankkonton sparade.");
         } else {
