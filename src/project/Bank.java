@@ -14,6 +14,9 @@ public class Bank {
     private final static String userAccountFile = "src/project/usersFile.ser";
     private static File file = new File(userAccountFile);
 
+    private final static String bankAccountsFile = "src/project/bankAccountsFile.ser";
+    private static File file1 = new File(bankAccountsFile);
+
     public Bank() {
         sc = new Scanner(System.in);
         userAccountFactory = UserAccountFactory.getInstance();
@@ -24,12 +27,21 @@ public class Bank {
     }
 
     private void startUp() {
-        ArrayList<User> accounts = FileHandler.readFromFile(file);
+        ArrayList<User> accounts = (ArrayList<User>) FileHandler.readFromFile(file);
+
         if (accounts != null) {
             userAccountFactory.setAccounts(accounts);
-            System.out.println("Accounts file loaded.");
+            System.out.println("User accounts file loaded.");
         } else {
             System.out.println("No users file found.");
+        }
+
+        ArrayList<BankAccount> bankAccounts = (ArrayList<BankAccount>) FileHandler.readFromFile(file1);
+        if (bankAccounts != null) {
+            bankAccountFactory.setAccounts(bankAccounts);
+            System.out.println("Bank accounts file loaded.");
+        } else {
+            System.out.println("No bank file found.");
         }
 
         // Skapa bootstrap-employee om ingen finns
@@ -54,88 +66,12 @@ public class Bank {
             }
 
             if (user instanceof Customer) {
-                while (loop) {
-                    System.out.println("Vad vill du göra? " +
-                            "\n1: Skapa ett bankkonto." + // TODO - Gerald
-                            "\n2: Ta bort ett bankkonto" + // TODO - Gerald
-                            "\n3: Visa alla bankkonton" +
-                            "\n4: Sätta in pengar" +
-                            "\n5: Ta ut pengar" +
-                            "\n6: Föra över pengar" +
-                            "\n7: Logga ut");
-                    switch (sc.nextInt()) {
-                        case 1:
-                            System.out.println("Vilken typ av konto vill du skapa? " +
-                                    "\n1: Lönekonto " +
-                                    "\n2: Sparkonto" +
-                                    "\n3: Debiteringskonto");
-                            switch (sc.nextInt()) {
-                                case 1:
-                                    bankAccountFactory.createAccount(this.user, BankAccountType.SALARY_ACCOUNT);
-                                    break;
-                                case 2:
-                                    bankAccountFactory.createAccount(this.user, BankAccountType.SAVING_ACCOUNT);
-                                    break;
-                                case 3:
-                                    bankAccountFactory.createAccount(this.user, BankAccountType.DEBIT_ACCOUNT);
-                                    break;
-                            }
-                            break;
-                        case 2:
-                            System.out.println("Vilken typ av konto vill du radera? " +
-                                    "\n1: Lönekonto " +
-                                    "\n2: Sparkonto" +
-                                    "\n3: Debiteringskonto");
-                            switch (sc.nextInt()) {
-                                case 1:
-                                    bankAccountFactory.deleteAccount(this.user, BankAccountType.SALARY_ACCOUNT);
-                                    break;
-                                case 2:
-                                    bankAccountFactory.deleteAccount(this.user, BankAccountType.SAVING_ACCOUNT);
-                                    break;
-                                case 3:
-                                    bankAccountFactory.deleteAccount(this.user, BankAccountType.DEBIT_ACCOUNT);
-                                    break;
-                            }
-                            break;
-                        case 3:
-                            // TODO visa alla bankkonton"
-                            break;
-
-                        case 4:
-
-                            bankAccountFactory.handleDeposit( bankAccount, sc);
-                            break;
-
-                        case 5:
-
-                            bankAccountFactory.handleWithdraw( bankAccount, sc);
-                            break;
-
-                        case 6:
-                            // TODO föra över pengar
-                            break;
-                        case 7:
-                            user = null;
-                            loop = false;
-                            break;
-                    }
-                }
+                customerMenu();
             }
             if (user instanceof Employee) {
-                while (true) {
-                    System.out.println("Vad vill du göra? " +
-                            "\n1: Skapa ett nytt Employee konto" +
-                            "\n2 ");
-                    switch (sc.nextInt()) {
-                        case 1:
-                            userAccountFactory.createEmployeeAccount();
-                            break;
-                        case 2:
-                            break;
-                    }
-                }
-                customerMenu();
+                employeeMenu();
+
+
             } else if (user instanceof Employee) {
                 employeeMenu();
             }
@@ -145,13 +81,70 @@ public class Bank {
     private void customerMenu() {
         boolean loop = true;
         while (loop) {
-            System.out.println("Vad vill du göra? \n1: Skapa bankkonto \n2: Ta bort bankkonto \n3: Visa alla bankkonton \n4: Logga ut");
+            System.out.println("\nVad vill du göra? " +
+                    "\n1: Skapa ett bankkonto." + // TODO - Gerald
+                    "\n2: Ta bort ett bankkonto" + // TODO - Gerald
+                    "\n3: Visa alla bankkonton" +
+                    "\n4: Sätta in pengar" +
+                    "\n5: Ta ut pengar" +
+                    "\n6: Föra över pengar" +
+                    "\n7: Logga ut");
             switch (sc.nextInt()) {
-                case 1 -> System.out.println("Skapa bankkonto...");
-                case 4 -> {
+                case 1:
+                    System.out.println("\nVilken typ av konto vill du skapa? " +
+                            "\n1: Lönekonto " +
+                            "\n2: Sparkonto" +
+                            "\n3: Debiteringskonto");
+                    switch (sc.nextInt()) {
+                        case 1:
+                            bankAccountFactory.createAccount(this.user, BankAccountType.SALARY_ACCOUNT);
+                            break;
+                        case 2:
+                            bankAccountFactory.createAccount(this.user, BankAccountType.SAVING_ACCOUNT);
+                            break;
+                        case 3:
+                            bankAccountFactory.createAccount(this.user, BankAccountType.DEBIT_ACCOUNT);
+                            break;
+                    }
+                    break;
+                case 2:
+                    System.out.println("\nVilken typ av konto vill du radera? " +
+                            "\n1: Lönekonto " +
+                            "\n2: Sparkonto" +
+                            "\n3: Debiteringskonto");
+                    switch (sc.nextInt()) {
+                        case 1:
+                            bankAccountFactory.deleteAccount(this.user, BankAccountType.SALARY_ACCOUNT);
+                            break;
+                        case 2:
+                            bankAccountFactory.deleteAccount(this.user, BankAccountType.SAVING_ACCOUNT);
+                            break;
+                        case 3:
+                            bankAccountFactory.deleteAccount(this.user, BankAccountType.DEBIT_ACCOUNT);
+                            break;
+                    }
+                    break;
+                case 3:
+                    bankAccountFactory.showAllAccount(user);
+                    break;
+
+                case 4:
+
+                    bankAccountFactory.handleDeposit(sc, user);
+                    break;
+
+                case 5:
+
+                    bankAccountFactory.handleWithdraw(sc, user);
+                    break;
+
+                case 6:
+                    bankAccountFactory.transferMoney(user);
+                    break;
+                case 7:
                     user = null;
                     loop = false;
-                }
+                    break;
             }
         }
     }
@@ -159,11 +152,11 @@ public class Bank {
     private void employeeMenu() {
         boolean loop = true;
         while (loop) {
-            System.out.println("Vad vill du göra? \n1: Skapa nytt Employee konto \n2: Logga ut");
+            System.out.println("\nVad vill du göra? \n1: Skapa nytt Employee konto \n2: Logga ut");
             switch (sc.nextInt()) {
                 case 1 -> {
                     userAccountFactory.createEmployeeAccount();
-                    FileHandler.writeToFile(userAccountFactory.getAccounts(), file);
+//                    FileHandler.writeToFile(userAccountFactory.getAccounts(), file);
                 }
                 case 2 -> {
                     user = null;
@@ -187,12 +180,24 @@ public class Bank {
 
     public void createUserAccount() {
         user = userAccountFactory.createCustomerAccount();
-        FileHandler.writeToFile(userAccountFactory.getAccounts(), file);
+//        FileHandler.writeToFile(userAccountFactory.getAccounts(), file);
     }
 
     private void shutDownSystem() {
-        FileHandler.writeToFile(userAccountFactory.getAccounts(), file);
-        System.out.println("Konton sparade. Avslutar...");
+        if (FileHandler.writeToFile(userAccountFactory.getAccounts(), file)) {
+            System.out.println("Användarkonton sparade.");
+        } else {
+            System.out.println("Misslyckades med att spara filen.");
+        }
+
+        System.out.println(bankAccountFactory.getBankAccounts().size());
+
+        if (FileHandler.writeToFile(bankAccountFactory.getBankAccounts(), file1)) {
+            System.out.println("Bankkonton sparade.");
+        } else {
+            System.out.println("Misslyckades med att spara filen.");
+        }
+        System.out.println("Avslutar...");
         System.exit(0);
     }
 }
