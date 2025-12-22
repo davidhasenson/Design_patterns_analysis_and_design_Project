@@ -54,6 +54,87 @@ public class Bank {
             }
 
             if (user instanceof Customer) {
+                while (loop) {
+                    System.out.println("Vad vill du göra? " +
+                            "\n1: Skapa ett bankkonto." + // TODO - Gerald
+                            "\n2: Ta bort ett bankkonto" + // TODO - Gerald
+                            "\n3: Visa alla bankkonton" +
+                            "\n4: Sätta in pengar" +
+                            "\n5: Ta ut pengar" +
+                            "\n6: Föra över pengar" +
+                            "\n7: Logga ut");
+                    switch (sc.nextInt()) {
+                        case 1:
+                            System.out.println("Vilken typ av konto vill du skapa? " +
+                                    "\n1: Lönekonto " +
+                                    "\n2: Sparkonto" +
+                                    "\n3: Debiteringskonto");
+                            switch (sc.nextInt()) {
+                                case 1:
+                                    bankAccountFactory.createAccount(BankAccountType.SALARY_ACCOUNT);
+                                    break;
+                                case 2:
+                                    bankAccountFactory.createAccount(BankAccountType.SAVING_ACCOUNT);
+                                    break;
+                                case 3:
+                                    bankAccountFactory.createAccount(BankAccountType.DEBIT_ACCOUNT);
+                                    break;
+                            }
+                            break;
+                        case 2:
+                            System.out.println("Vilken typ av konto vill du radera? " +
+                                    "\n1: Lönekonto " +
+                                    "\n2: Sparkonto" +
+                                    "\n3: Debiteringskonto");
+                            switch (sc.nextInt()) {
+                                case 1:
+                                    bankAccountFactory.deleteAccount(BankAccountType.SALARY_ACCOUNT);
+                                    break;
+                                case 2:
+                                    bankAccountFactory.deleteAccount(BankAccountType.SAVING_ACCOUNT);
+                                    break;
+                                case 3:
+                                    bankAccountFactory.deleteAccount(BankAccountType.DEBIT_ACCOUNT);
+                                    break;
+                            }
+                            break;
+                        case 3:
+                            // TODO visa alla bankkonton"
+                            break;
+
+                        case 4:
+
+                            bankAccountFactory.handleDeposit( bankAccount, sc);
+                            break;
+
+                        case 5:
+
+                            bankAccountFactory.handleWithdraw( bankAccount, sc);
+                            break;
+
+                        case 6:
+                            // TODO föra över pengar
+                            break;
+                        case 7:
+                            user = null;
+                            loop = false;
+                            break;
+                    }
+                }
+            }
+            if (user instanceof Employee) {
+                while (true) {
+                    System.out.println("Vad vill du göra? " +
+                            "\n1: Skapa ett nytt Employee konto" +
+                            "\n2 ");
+                    switch (sc.nextInt()) {
+                        case 1:
+                            userAccountFactory.createEmployeeAccount();
+                            break;
+                        case 2:
+                            break;
+                    }
+                }
                 customerMenu();
             } else if (user instanceof Employee) {
                 employeeMenu();
