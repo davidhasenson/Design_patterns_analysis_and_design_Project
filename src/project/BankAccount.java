@@ -4,11 +4,13 @@ public abstract class BankAccount {
     protected Enum<BankAccountType> accountType;
     protected final int accountNumber;
     protected double accountBalance;
+    protected User user;
 
-    public BankAccount(int accountNumber, Enum<BankAccountType> accountType) {
+    public BankAccount(User user, int accountNumber, Enum<BankAccountType> accountType) {
         this.accountNumber = accountNumber;
         this.accountBalance = 0;
         this.accountType = accountType;
+        this.user = user;
     }
 
     public void deposit(double amount) {

@@ -71,13 +71,13 @@ public class Bank {
                                     "\n3: Debiteringskonto");
                             switch (sc.nextInt()) {
                                 case 1:
-                                    bankAccountFactory.createAccount(BankAccountType.SALARY_ACCOUNT);
+                                    bankAccountFactory.createAccount(this.user, BankAccountType.SALARY_ACCOUNT);
                                     break;
                                 case 2:
-                                    bankAccountFactory.createAccount(BankAccountType.SAVING_ACCOUNT);
+                                    bankAccountFactory.createAccount(this.user, BankAccountType.SAVING_ACCOUNT);
                                     break;
                                 case 3:
-                                    bankAccountFactory.createAccount(BankAccountType.DEBIT_ACCOUNT);
+                                    bankAccountFactory.createAccount(this.user, BankAccountType.DEBIT_ACCOUNT);
                                     break;
                             }
                             break;
@@ -88,13 +88,13 @@ public class Bank {
                                     "\n3: Debiteringskonto");
                             switch (sc.nextInt()) {
                                 case 1:
-                                    bankAccountFactory.deleteAccount(BankAccountType.SALARY_ACCOUNT);
+                                    bankAccountFactory.deleteAccount(this.user, BankAccountType.SALARY_ACCOUNT);
                                     break;
                                 case 2:
-                                    bankAccountFactory.deleteAccount(BankAccountType.SAVING_ACCOUNT);
+                                    bankAccountFactory.deleteAccount(this.user, BankAccountType.SAVING_ACCOUNT);
                                     break;
                                 case 3:
-                                    bankAccountFactory.deleteAccount(BankAccountType.DEBIT_ACCOUNT);
+                                    bankAccountFactory.deleteAccount(this.user, BankAccountType.DEBIT_ACCOUNT);
                                     break;
                             }
                             break;
