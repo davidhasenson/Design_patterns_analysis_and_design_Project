@@ -11,10 +11,6 @@ public class DebitAccount extends BankAccount implements Serializable {
         setCharge(charge);
     }
 
-    public double getCharge() {
-        return charge;
-    }
-
     public void setCharge(double charge) {
         this.charge = charge;
     }

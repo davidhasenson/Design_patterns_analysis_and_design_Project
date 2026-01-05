@@ -5,7 +5,6 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 public class UserAccountFactory {
-
     private static ArrayList<User> accounts = new ArrayList<>();
     private static UserAccountFactory instance = new UserAccountFactory();
 
@@ -83,6 +82,7 @@ public class UserAccountFactory {
         return newEmployee;
     }
 
+    // TODO no usage
     public String deleteAccount(int personNr) {
         for (int i = 0; i < accounts.size(); i++) {
             if (accounts.get(i).getPersonNr() == personNr) {

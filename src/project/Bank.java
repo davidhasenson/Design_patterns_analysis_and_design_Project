@@ -5,7 +5,6 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Bank {
-    private int personNr;
     private Scanner sc;
     private User user;
     private UserAccountFactory userAccountFactory;
@@ -21,14 +20,12 @@ public class Bank {
         sc = new Scanner(System.in);
         userAccountFactory = UserAccountFactory.getInstance();
         bankAccountFactory = BankAccountFactory.getInstance();
-
         startUp();
         mainLoop();
     }
 
     private void startUp() {
         ArrayList<User> accounts = (ArrayList<User>) FileHandler.readFromFile(file);
-
         if (accounts != null) {
             userAccountFactory.setAccounts(accounts);
             System.out.println("User accounts file loaded.");
@@ -44,15 +41,11 @@ public class Bank {
             System.out.println("No bank file found.");
         }
 
-        // Skapa bootstrap-employee om ingen finns
-        if (!userAccountFactory.hasAnyEmployee()) {
+        if (!userAccountFactory.hasAnyEmployee())
             userAccountFactory.createInitialEmployee(file);
-        }
     }
 
     private void mainLoop() {
-        boolean loop = true;
-
         while (true) {
             System.out.println("Vill du: " +
                     "\n1: Logga in " +
@@ -65,16 +58,10 @@ public class Bank {
                 case 3 -> shutDownSystem();
             }
 
-            if (user instanceof Customer) {
+            if (user instanceof Customer)
                 customerMenu();
-            }
-            if (user instanceof Employee) {
+            if (user instanceof Employee)
                 employeeMenu();
-
-
-            } else if (user instanceof Employee) {
-                employeeMenu();
-            }
         }
     }
 
@@ -82,8 +69,8 @@ public class Bank {
         boolean loop = true;
         while (loop) {
             System.out.println("\nVad vill du göra? " +
-                    "\n1: Skapa ett bankkonto." + // TODO - Gerald
-                    "\n2: Ta bort ett bankkonto" + // TODO - Gerald
+                    "\n1: Skapa ett bankkonto." +
+                    "\n2: Ta bort ett bankkonto" +
                     "\n3: Visa alla bankkonton" +
                     "\n4: Sätta in pengar" +
                     "\n5: Ta ut pengar" +
@@ -104,8 +91,7 @@ public class Bank {
                             break;
                         case 3:
                             bankAccountFactory.createAccount(this.user, BankAccountType.DEBIT_ACCOUNT);
-                            break;
-                    }
+                            break;                    }
                     break;
                 case 2:
                     System.out.println("\nVilken typ av konto vill du radera? " +
@@ -127,17 +113,12 @@ public class Bank {
                 case 3:
                     bankAccountFactory.showAllAccount(user);
                     break;
-
                 case 4:
-
                     bankAccountFactory.handleDeposit(sc, user);
                     break;
-
                 case 5:
-
                     bankAccountFactory.handleWithdraw(sc, user);
                     break;
-
                 case 6:
                     bankAccountFactory.transferMoney(user);
                     break;
@@ -154,13 +135,10 @@ public class Bank {
         while (loop) {
             System.out.println("\nVad vill du göra? \n1: Skapa nytt Employee konto \n2: Skriv ut hur många kunder som finns \n3: Logga ut");
             switch (sc.nextInt()) {
-                case 1 -> {
+                case 1 ->
                     userAccountFactory.createEmployeeAccount();
-//                    FileHandler.writeToFile(userAccountFactory.getAccounts(), file);
-                }
-                case 2 -> {
+                case 2 ->
                     System.out.println(userAccountFactory.getNumberOfCustomers());
-                }
                 case 3 -> {
                     user = null;
                     loop = false;
@@ -183,7 +161,6 @@ public class Bank {
 
     public void createUserAccount() {
         user = userAccountFactory.createCustomerAccount();
-//        FileHandler.writeToFile(userAccountFactory.getAccounts(), file);
     }
 
     private void shutDownSystem() {
