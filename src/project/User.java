@@ -25,22 +25,6 @@ public abstract class User implements Serializable {
         this.userName = userName;
     }
 
-    public String getName() {
-        return name;
-    }
-
-    public String getStreetAddress() {
-        return streetAddress;
-    }
-
-    public int getPostalNr() {
-        return postalNr;
-    }
-
-    public String getCity() {
-        return city;
-    }
-
     public int getPersonNr() {
         return personNr;
     }
@@ -48,15 +32,4 @@ public abstract class User implements Serializable {
     public String getUserName() {
         return userName;
     }
-
-    // För inloggning
-    public boolean checkLogin(String username, String password) {
-        return this.userName.equals(username);
-    }
-
-    // För Bank
-    public abstract String getRole();
-
-    // För FileHandler
-    public abstract String toFileString();
 }
