@@ -9,7 +9,8 @@ public class UserAccountFactory {
     private static ArrayList<User> accounts = new ArrayList<>();
     private static UserAccountFactory instance = new UserAccountFactory();
 
-    private UserAccountFactory() {}
+    private UserAccountFactory() {
+    }
 
     public static UserAccountFactory getInstance() {
         return instance;
@@ -127,5 +128,15 @@ public class UserAccountFactory {
 
     public void setAccounts(ArrayList<User> accounts) {
         UserAccountFactory.accounts = accounts;
+    }
+
+    public int getNumberOfCustomers() {
+        int nrcustomers = 0;
+        for (User user : accounts) {
+            if (user instanceof Customer) {
+                nrcustomers += 1;
+            }
+        }
+        return nrcustomers;
     }
 }

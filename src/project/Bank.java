@@ -152,13 +152,16 @@ public class Bank {
     private void employeeMenu() {
         boolean loop = true;
         while (loop) {
-            System.out.println("\nVad vill du göra? \n1: Skapa nytt Employee konto \n2: Logga ut");
+            System.out.println("\nVad vill du göra? \n1: Skapa nytt Employee konto \n2: Skriv ut hur många kunder som finns \n3: Logga ut");
             switch (sc.nextInt()) {
                 case 1 -> {
                     userAccountFactory.createEmployeeAccount();
 //                    FileHandler.writeToFile(userAccountFactory.getAccounts(), file);
                 }
                 case 2 -> {
+                    System.out.println(userAccountFactory.getNumberOfCustomers());
+                }
+                case 3 -> {
                     user = null;
                     loop = false;
                 }
