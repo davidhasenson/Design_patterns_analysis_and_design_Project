@@ -23,20 +23,21 @@ public class BankAccountFactory implements Serializable {
 
     private boolean existAccount(int accNumber) {
         for (int i=0; i<bankAccounts.size(); i++) {
-            if(bankAccounts.get(0).getAccountNumber() == accNumber)
+            if(bankAccounts.get(i).getAccountNumber() == accNumber)
                 return true;
         }
         return false;
     }
 
     public void createAccount(User user, BankAccountType accountType) {
-        int accountNo = 0;
+        int accountNo = random.nextInt(100000, 999999);;
 
         if(!bankAccounts.isEmpty()) {
             while (true) {
-                accountNo = random.nextInt(100000, 999999);
                 if (!existAccount(accountNo))
                     break;
+                else
+                    accountNo = random.nextInt(100000, 999999);
             }
         }
 
