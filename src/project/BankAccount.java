@@ -28,6 +28,10 @@ public abstract class BankAccount implements Serializable {
         return amount;
     }
 
+    public double getBalance() {
+        return accountBalance;
+    }
+
     public int getAccountNumber() {
         return accountNumber;
     }
