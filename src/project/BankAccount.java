@@ -28,6 +28,7 @@ public abstract class BankAccount implements Serializable {
         return amount;
     }
 
+    // TODO No usage
     private double extracted(double amount) {
         accountBalance -= amount;
         return amount;
@@ -37,6 +38,7 @@ public abstract class BankAccount implements Serializable {
         return accountBalance;
     }
 
+    // TODO No usage
     public void transfer(BankAccount targetAccount, double amount) {
         //kontrollera att targetAccountNumber finns
         if (targetAccount == null) {

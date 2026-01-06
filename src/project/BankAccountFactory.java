@@ -1,7 +1,6 @@
 package project;
 
 import javax.swing.*;
-
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.InputMismatchException;
@@ -24,7 +23,7 @@ public class BankAccountFactory implements Serializable {
 
     public void createAccount(User user, BankAccountType accountType) {
         int accountNo = random.nextInt(100000, 999999);
-        //kontrolera att inte kontonummret redan finns
+        // TODO kontrolera att inte kontonummret redan finns
 
         switch (accountType) {
             case SALARY_ACCOUNT -> {
@@ -76,7 +75,6 @@ public class BankAccountFactory implements Serializable {
             System.out.println("No accounts are registered!");
             return;
         }
-        // (bankAccounts.get(i).user.equals(user)) hittar inte användaren
         for (int i = 0; i < bankAccounts.size(); i++) {
             if (bankAccounts.get(i).user.getPersonNr() == (user.getPersonNr())) {
                 System.out.println(bankAccounts.get(i).accountType + ": " + bankAccounts.get(i).getAccountNumber()
@@ -155,6 +153,11 @@ public class BankAccountFactory implements Serializable {
             }
         }
 
+        if (!foundAccount) {
+            System.out.println("User name does not have an " + accountNr + " account!");
+            return;
+        }
+
         double customerAmount;
         System.out.println("Hur mycket vill du ta ut?");
         try {
@@ -170,12 +173,10 @@ public class BankAccountFactory implements Serializable {
             return;
         }
 
-
         double withdrawn = b.withdraw(customerAmount);
 
-        if (withdrawn == 0) {
+        if (withdrawn == 0)
             return;
-        }
 
         System.out.println("Uttaget klart: " + withdrawn + " kr.");
         System.out.println(" Saldot på kontot är: " + b.getBalance() + " kr efter uttag");
@@ -183,7 +184,7 @@ public class BankAccountFactory implements Serializable {
 
     public void transferMoney(User user) {
         showAllAccount(user);
-        boolean foundAccount1 = false;
+        boolean foundAccount = false;
 
         System.out.println("Vilket konto vill du överföra pengar från?");
         int accountNrOut;
@@ -199,19 +200,19 @@ public class BankAccountFactory implements Serializable {
         for (BankAccount ba : bankAccounts) {
             if (accountNrOut == ba.getAccountNumber()) {
                 baOut = ba;
-                foundAccount1 = true;
+                foundAccount = true;
                 break;
             }
         }
 
-        if (!foundAccount1) {
+        if (!foundAccount) {
             System.out.println("User name does not have an " + accountNrOut + " account!");
             return;
         }
 
         System.out.println("Vilket konto vill du sätta in pengar på?");
         int accountNrIn;
-        boolean foundAccount2 = false;
+        foundAccount = false;
 
         try {
             accountNrIn = sc.nextInt();
@@ -224,12 +225,12 @@ public class BankAccountFactory implements Serializable {
         for (BankAccount ba : bankAccounts) {
             if (accountNrIn == ba.getAccountNumber()) {
                 baIn = ba;
-                foundAccount2 = true;
+                foundAccount = true;
                 break;
             }
         }
 
-        if (!foundAccount2) {
+        if (!foundAccount) {
             System.out.println("User name does not have an " + accountNrIn + " account!");
             return;
         }

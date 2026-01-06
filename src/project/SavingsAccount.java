@@ -11,10 +11,6 @@ public class SavingsAccount extends BankAccount implements Serializable {
         setInterestRate(interestRate);
     }
 
-    public double getInterestRate() {
-        return interestRate;
-    }
-
     public void setInterestRate(double interestRate) {
         this.interestRate = interestRate;
     }
