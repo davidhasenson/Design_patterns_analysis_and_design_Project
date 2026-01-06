@@ -106,9 +106,7 @@ av kraven tas bort.
 ## Identifiera några användningsfall som illustrerar de viktigaste funktionerna i produkten.
 ## Rita användningsfallsdiagram (enligt UML) i ett valfritt modelleringsverktyg.
 
-
-
-
+https://app.diagrams.net/#G1hRKsagUSNSstEYEdcrgJQs66_0eDA4mT#%7B%22pageId%22%3A%22DBZ0e8sdFjoDQ3pcMn9w%22%7Dhttps://app.diagrams.net/#G1hRKsagUSNSstEYEdcrgJQs66_0eDA4mT#%7B%22pageId%22%3A%22DBZ0e8sdFjoDQ3pcMn9w%22%7D
 
 ## Ta fram en objektorienterad design.
 ## Använd arv eller interface.

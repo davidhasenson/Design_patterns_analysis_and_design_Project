@@ -75,7 +75,8 @@ public class Bank {
                     "\n4: Sätta in pengar" +
                     "\n5: Ta ut pengar" +
                     "\n6: Föra över pengar" +
-                    "\n7: Logga ut");
+                    "\n7: Visa kontaktinformation" +
+                    "\n8: Logga ut");
             switch (sc.nextInt()) {
                 case 1:
                     System.out.println("\nVilken typ av konto vill du skapa? " +
@@ -91,7 +92,8 @@ public class Bank {
                             break;
                         case 3:
                             bankAccountFactory.createAccount(this.user, BankAccountType.DEBIT_ACCOUNT);
-                            break;                    }
+                            break;
+                    }
                     break;
                 case 2:
                     System.out.println("\nVilken typ av konto vill du radera? " +
@@ -123,6 +125,9 @@ public class Bank {
                     bankAccountFactory.transferMoney(user);
                     break;
                 case 7:
+                    contactInformation();
+                    break;
+                case 8:
                     user = null;
                     loop = false;
                     break;
@@ -133,13 +138,16 @@ public class Bank {
     private void employeeMenu() {
         boolean loop = true;
         while (loop) {
-            System.out.println("\nVad vill du göra? \n1: Skapa nytt Employee konto \n2: Skriv ut hur många kunder som finns \n3: Logga ut");
+            System.out.println("\nVad vill du göra? " +
+                    "\n1: Skapa nytt Employee konto " +
+                    "\n2: Skriv ut hur många kunder som finns " +
+                    "\n3: Skriv ut kontaktinformation" +
+                    "\n4: Logga ut");
             switch (sc.nextInt()) {
-                case 1 ->
-                    userAccountFactory.createEmployeeAccount();
-                case 2 ->
-                    System.out.println(userAccountFactory.getNumberOfCustomers());
-                case 3 -> {
+                case 1 -> userAccountFactory.createEmployeeAccount();
+                case 2 -> System.out.println(userAccountFactory.getNumberOfCustomers());
+                case 3 -> contactInformation();
+                case 4 -> {
                     user = null;
                     loop = false;
                 }
@@ -179,5 +187,10 @@ public class Bank {
         }
         System.out.println("Avslutar...");
         System.exit(0);
+    }
+
+    public void contactInformation(){
+        System.out.println("\nTel: xxxxxxxxxxx" +
+                "\nE-mail: xxxxxxxxxxxxxxxxx");
     }
 }
