@@ -21,9 +21,24 @@ public class BankAccountFactory implements Serializable {
     private Random random = new Random();
     private Scanner sc = new Scanner(System.in);
 
+    private boolean existAccount(int accNumber) {
+        for (int i=0; i<bankAccounts.size(); i++) {
+            if(bankAccounts.get(0).getAccountNumber() == accNumber)
+                return true;
+        }
+        return false;
+    }
+
     public void createAccount(User user, BankAccountType accountType) {
-        int accountNo = random.nextInt(100000, 999999);
-        // TODO kontrolera att inte kontonummret redan finns
+        int accountNo = 0;
+
+        if(!bankAccounts.isEmpty()) {
+            while (true) {
+                accountNo = random.nextInt(100000, 999999);
+                if (!existAccount(accountNo))
+                    break;
+            }
+        }
 
         switch (accountType) {
             case SALARY_ACCOUNT -> {
