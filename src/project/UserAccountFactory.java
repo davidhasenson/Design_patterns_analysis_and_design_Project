@@ -82,17 +82,6 @@ public class UserAccountFactory {
         return newEmployee;
     }
 
-    // TODO no usage
-    public String deleteAccount(int personNr) {
-        for (int i = 0; i < accounts.size(); i++) {
-            if (accounts.get(i).getPersonNr() == personNr) {
-                accounts.remove(i);
-                return "Konto borttaget: " + personNr;
-            }
-        }
-        return "Hittade inget konto med personnummer: " + personNr;
-    }
-
     public User findByPersonNr(int personNr) {
         for (User account : accounts) {
             if (account.getPersonNr() == personNr) return account;
