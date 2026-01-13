@@ -21,7 +21,7 @@ public abstract class BankAccount implements Serializable {
 
     public double withdraw(double amount) {
         if (amount > accountBalance) {
-            System.out.println("Insufficient funds");
+            System.out.println("Inte tillräckligt med pengar på kontot.");
             return 0;
         }
         accountBalance -= amount;
