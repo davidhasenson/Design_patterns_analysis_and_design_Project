@@ -48,15 +48,13 @@ public class Bank {
     private void mainLoop() {
         while (true) {
             System.out.println("Vill du: " +
-                    "\n1: Logga in som anstäld" +
-                    "\n2: Skapa ett användarkonto" +
-                    "\n3: Stäng av systemet"
+                    "\n1: Logga in " +
+                    "\n2: Skapa ett användarkonto?"
             );
 
             switch (sc.nextInt()) {
                 case 1 -> login();
                 case 2 -> createUserAccount();
-                case 3 -> shutDownSystem();
             }
             if (user instanceof Customer)
                 customerMenu();
@@ -142,7 +140,8 @@ public class Bank {
                     "\n1: Skapa nytt Employee konto " +
                     "\n2: Skriv ut hur många kunder som finns " +
                     "\n3: Skriv ut kontaktinformation" +
-                    "\n4: Logga ut");
+                    "\n4: Logga ut" +
+                    "\n5: Stäng av systemet");
             switch (sc.nextInt()) {
                 case 1 -> userAccountFactory.createEmployeeAccount();
                 case 2 -> System.out.println(userAccountFactory.getNumberOfCustomers());
@@ -150,7 +149,7 @@ public class Bank {
                 case 4 -> {
                     user = null;
                     loop = false;
-                }
+                }case 5 -> shutDownSystem();
             }
         }
     }
