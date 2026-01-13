@@ -28,17 +28,17 @@ public class Bank {
         ArrayList<User> accounts = (ArrayList<User>) FileHandler.readFromFile(file);
         if (accounts != null) {
             userAccountFactory.setAccounts(accounts);
-            System.out.println("User accounts file loaded.");
+            System.out.println("Använfarkontofilen har lästs in");
         } else {
-            System.out.println("No users file found.");
+            System.out.println("Ingen användarkontofil hittades.");
         }
 
         ArrayList<BankAccount> bankAccounts = (ArrayList<BankAccount>) FileHandler.readFromFile(file1);
         if (bankAccounts != null) {
             bankAccountFactory.setAccounts(bankAccounts);
-            System.out.println("Bank accounts file loaded.");
+            System.out.println("Bankkontofilen har lästs in.");
         } else {
-            System.out.println("No bank file found.");
+            System.out.println("Ingen bankkontofil hittades.");
         }
 
         if (!userAccountFactory.hasAnyEmployee())
@@ -49,13 +49,14 @@ public class Bank {
         while (true) {
             System.out.println("Vill du: " +
                     "\n1: Logga in " +
-                    "\n2: Skapa ett användarkonto?" +
-                    "\n3: Avsluta systemet");
+                    "\n2: Skapa ett användarkonto?"
+//                    "\n3: Avsluta systemet"
+            );
 
             switch (sc.nextInt()) {
                 case 1 -> login();
                 case 2 -> createUserAccount();
-                case 3 -> shutDownSystem();
+//                case 3 -> shutDownSystem();
             }
 
             if (user instanceof Customer)
@@ -142,7 +143,8 @@ public class Bank {
                     "\n1: Skapa nytt Employee konto " +
                     "\n2: Skriv ut hur många kunder som finns " +
                     "\n3: Skriv ut kontaktinformation" +
-                    "\n4: Logga ut");
+                    "\n4: Logga ut" +
+                    "\n5: Stäng av systemet");
             switch (sc.nextInt()) {
                 case 1 -> userAccountFactory.createEmployeeAccount();
                 case 2 -> System.out.println(userAccountFactory.getNumberOfCustomers());
@@ -150,7 +152,7 @@ public class Bank {
                 case 4 -> {
                     user = null;
                     loop = false;
-                }
+                }case 5 -> shutDownSystem();
             }
         }
     }

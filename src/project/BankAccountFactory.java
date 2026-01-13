@@ -45,20 +45,20 @@ public class BankAccountFactory implements Serializable {
             case SALARY_ACCOUNT -> {
                 double monthlySalary = 38000;
                 bankAccounts.add(new SalaryAccount(user, accountNo, BankAccountType.SALARY_ACCOUNT, monthlySalary));
-                System.out.println("\nCreated Salary Account: " + accountNo +
-                        " with monthly salary " + monthlySalary + " for user: " + user.getUserName());
+                System.out.println("\nSkapa lönekonto: " + accountNo +
+                        " med månadslön " + monthlySalary + " för användare: " + user.getUserName());
             }
             case SAVING_ACCOUNT -> {
                 double interestRate = 5.0;
                 bankAccounts.add(new SavingsAccount(user, accountNo, BankAccountType.SAVING_ACCOUNT, interestRate));
-                System.out.println("\nCreated Savings Account: " + accountNo +
-                        " with interest rate: " + interestRate + " for user: " + user.getUserName());
+                System.out.println("\nSkapa sparkonto: " + accountNo +
+                        " med ränta: " + interestRate + " för användare: " + user.getUserName());
             }
             case DEBIT_ACCOUNT -> {
                 double charge = 0.02;
                 bankAccounts.add(new DebitAccount(user, accountNo, BankAccountType.DEBIT_ACCOUNT, charge));
-                System.out.println("\nCreated Debit Account: " + accountNo +
-                        ", withdrawal charge: " + charge + " for user: " + user.getUserName());
+                System.out.println("\nSkapa debitkonto: " + accountNo +
+                        ", uttagsavgift: " + charge + " för användare: " + user.getUserName());
             }
         }
     }
@@ -67,14 +67,14 @@ public class BankAccountFactory implements Serializable {
         boolean foundAccount = false;
 
         if (bankAccounts.isEmpty()) {
-            System.out.println("No accounts are registered!");
+            System.out.println("Inga konton finns registrerade!");
             return;
         }
         for (int i = 0; i < bankAccounts.size(); i++) {
             if (bankAccounts.get(i).user.equals(user)) {
                 if (bankAccounts.get(i).accountType.equals(accountType)) {
                     System.out.println("\n" + accountType + ":" + bankAccounts.get(i).getAccountNumber()
-                            + " for customer " + user.getUserName() + " deleted!");
+                            + " för kund " + user.getUserName() + " borttaget!");
                     bankAccounts.remove(i);
                     foundAccount = true;
                     break;
@@ -82,19 +82,19 @@ public class BankAccountFactory implements Serializable {
             }
         }
         if (!foundAccount)
-            System.out.println("User name does not have an " + accountType + " account!");
+            System.out.println("Användaren har inget " + accountType + " konto!");
     }
 
 
     public void showAllAccount(User user) {
         if (bankAccounts.isEmpty()) {
-            System.out.println("No accounts are registered!");
+            System.out.println("Inga konton finns registrerade!");
             return;
         }
         for (int i = 0; i < bankAccounts.size(); i++) {
             if (bankAccounts.get(i).user.getPersonNr() == (user.getPersonNr())) {
                 System.out.println(bankAccounts.get(i).accountType + ": " + bankAccounts.get(i).getAccountNumber()
-                        + " customer: " + user.getUserName() + ", balance: " + bankAccounts.get(i).getBalance());
+                        + " kund: " + user.getUserName() + ", saldo: " + bankAccounts.get(i).getBalance());
             }
         }
     }
@@ -123,7 +123,7 @@ public class BankAccountFactory implements Serializable {
         }
 
         if (!foundAccount) {
-            System.out.println("User name does not have an " + accountNr + " account!");
+            System.out.println("Användaren har inte konto" + accountNr );
             return;
         }
 
@@ -170,7 +170,7 @@ public class BankAccountFactory implements Serializable {
         }
 
         if (!foundAccount) {
-            System.out.println("User name does not have an " + accountNr + " account!");
+            System.out.println("Användaren har inte konto " + accountNr );
             return;
         }
 
@@ -222,7 +222,7 @@ public class BankAccountFactory implements Serializable {
         }
 
         if (!foundAccount) {
-            System.out.println("User name does not have an " + accountNrOut + " account!");
+            System.out.println("Användaren har inte konto " + accountNrOut );
             return;
         }
 
@@ -247,7 +247,7 @@ public class BankAccountFactory implements Serializable {
         }
 
         if (!foundAccount) {
-            System.out.println("User name does not have an " + accountNrIn + " account!");
+            System.out.println("Användaren har inte konto " + accountNrIn );
             return;
         }
 
