@@ -29,6 +29,14 @@ public class BankAccountFactory implements Serializable {
         return false;
     }
 
+    private boolean existAccountType(BankAccountType accountType) {
+        for (int i=0; i<bankAccounts.size(); i++) {
+            if(bankAccounts.get(i).accountType.equals(accountType))
+                return true;
+        }
+        return false;
+    }
+
     public void createAccount(User user, BankAccountType accountType) {
         int accountNo = random.nextInt(100000, 999999);;
 
@@ -39,6 +47,11 @@ public class BankAccountFactory implements Serializable {
                 else
                     accountNo = random.nextInt(100000, 999999);
             }
+        }
+
+        if(existAccountType(accountType)) {
+            System.out.println("Användaren har en " + accountType + " konto");
+            return;
         }
 
         switch (accountType) {
