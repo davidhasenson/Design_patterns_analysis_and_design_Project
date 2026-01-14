@@ -7,14 +7,14 @@ import java.util.Scanner;
 public class Bank {
     private Scanner sc;
     private User user;
-    private UserAccountFactory userAccountFactory;
-    private BankAccountFactory bankAccountFactory;
+    private final UserAccountFactory userAccountFactory;
+    private final BankAccountFactory bankAccountFactory;
 
     private final static String userAccountFile = "src/project/usersFile.ser";
-    private static File file = new File(userAccountFile);
+    private static final File userAccountFileObject = new File(userAccountFile);
 
     private final static String bankAccountsFile = "src/project/bankAccountsFile.ser";
-    private static File file1 = new File(bankAccountsFile);
+    private static final File bankAccountsFileObject = new File(bankAccountsFile);
 
     public Bank() {
         sc = new Scanner(System.in);
@@ -25,15 +25,15 @@ public class Bank {
     }
 
     private void startUp() {
-        ArrayList<User> accounts = (ArrayList<User>) FileHandler.readFromFile(file);
+        ArrayList<User> accounts = (ArrayList<User>) FileHandler.readFromFile(userAccountFileObject);
         if (accounts != null) {
             userAccountFactory.setAccounts(accounts);
-            System.out.println("Använfarkontofilen har lästs in");
+            System.out.println("Användarkontofilen har lästs in");
         } else {
             System.out.println("Ingen användarkontofil hittades.");
         }
 
-        ArrayList<BankAccount> bankAccounts = (ArrayList<BankAccount>) FileHandler.readFromFile(file1);
+        ArrayList<BankAccount> bankAccounts = (ArrayList<BankAccount>) FileHandler.readFromFile(bankAccountsFileObject);
         if (bankAccounts != null) {
             bankAccountFactory.setAccounts(bankAccounts);
             System.out.println("Bankkontofilen har lästs in.");
@@ -42,7 +42,7 @@ public class Bank {
         }
 
         if (!userAccountFactory.hasAnyEmployee())
-            userAccountFactory.createInitialEmployee(file);
+            userAccountFactory.createInitialEmployee(userAccountFileObject);
     }
 
     private void mainLoop() {
@@ -50,15 +50,12 @@ public class Bank {
             System.out.println("Vill du: " +
                     "\n1: Logga in " +
                     "\n2: Skapa ett användarkonto?"
-//                    "\n3: Avsluta systemet"
             );
 
             switch (sc.nextInt()) {
                 case 1 -> login();
                 case 2 -> createUserAccount();
-//                case 3 -> shutDownSystem();
             }
-
             if (user instanceof Customer)
                 customerMenu();
             if (user instanceof Employee)
@@ -70,7 +67,7 @@ public class Bank {
         boolean loop = true;
         while (loop) {
             System.out.println("\nVad vill du göra? " +
-                    "\n1: Skapa ett bankkonto." +
+                    "\n1: Skapa ett bankkonto" +
                     "\n2: Ta bort ett bankkonto" +
                     "\n3: Visa alla bankkonton" +
                     "\n4: Sätta in pengar" +
@@ -174,7 +171,7 @@ public class Bank {
     }
 
     private void shutDownSystem() {
-        if (FileHandler.writeToFile(userAccountFactory.getAccounts(), file)) {
+        if (FileHandler.writeToFile(userAccountFactory.getAccounts(), userAccountFileObject)) {
             System.out.println("Användarkonton sparade.");
         } else {
             System.out.println("Misslyckades med att spara filen.");
@@ -182,7 +179,7 @@ public class Bank {
 
         System.out.println(bankAccountFactory.getBankAccounts().size());
 
-        if (FileHandler.writeToFile(bankAccountFactory.getBankAccounts(), file1)) {
+        if (FileHandler.writeToFile(bankAccountFactory.getBankAccounts(), bankAccountsFileObject)) {
             System.out.println("Bankkonton sparade.");
         } else {
             System.out.println("Misslyckades med att spara filen.");
